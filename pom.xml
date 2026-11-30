@@ -158,7 +158,18 @@
                     <groupId>xml-apis</groupId>
                     <artifactId>xml-apis</artifactId>
                 </exclusion>
+                <!-- Pre-split Activation 2.0 (API + implementation in one jar): it duplicates the jakarta.activation
+                     classes of jakarta.activation-api 2.1, so the version loaded depended on the jar order -->
+                <exclusion>
+                    <groupId>com.sun.activation</groupId>
+                    <artifactId>jakarta.activation</artifactId>
+                </exclusion>
             </exclusions>
+        </dependency>
+        <!-- Implementation of jakarta.activation-api 2.1 (looked up through ServiceLoader), same pair as the runtime -->
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-activation</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
